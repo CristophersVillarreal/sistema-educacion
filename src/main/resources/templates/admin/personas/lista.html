@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo + ' | EduOnline'}">Personas | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar :: sidebar"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2 th:text="${titulo}">Gestión</h2>
+                <p th:text="${descripcion}">Descripción</p>
+            </div>
+            <a th:href="@{/admin/usuarios/nuevo}" class="btn-primary">
+                <i class="bi bi-person-plus-fill"></i> Nuevo Usuario
+            </a>
+        </div>
+
+        <!-- TABLA DE USUARIOS / PERSONAS -->
+        <div class="table-container">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre completo</th>
+                        <th>DNI</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Fila de datos repetitiva -->
+                    <tr th:each="persona : ${personas}">
+                        <td th:text="${persona.codigo}">COD0001</td>
+                        <td th:text="${persona.nombres + ' ' + persona.apellidos}">Nombre</td>
+                        <td th:text="${persona.dni}">DNI</td>
+                        <td th:text="${persona.correo}">Correo</td>
+                        <td th:text="${persona.telefono != null and !persona.telefono.isEmpty() ? persona.telefono : 'No registrado'}"></td>
+                        <td>
+                            <span th:class="${persona.activo} ? 'estado activo' : 'estado inactivo'"
+                                  th:text="${persona.activo} ? 'Activo' : 'Inactivo'">
+                            </span>
+                        </td>
+                        <td class="acciones">
+                            <a th:href="@{/admin/usuarios/ver/{codigo}(codigo=${persona.codigo})}"
+                               class="accion ver"
+                               title="Ver usuario">
+                                <i class="bi bi-eye-fill"></i>
+                            </a>
+                            <a th:href="@{/admin/usuarios/editar/{codigo}(codigo=${persona.codigo})}"
+                               class="accion editar"
+                               title="Editar usuario">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+                    <!-- Mensaje en caso la lista esté vacía -->
+                    <tr th:if="${#lists.isEmpty(personas)}">
+                        <td colspan="7" class="sin-registros">
+                            No hay registros disponibles.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

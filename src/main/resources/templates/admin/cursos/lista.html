@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cursos | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<!-- NAVBAR -->
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <!-- SIDEBAR -->
+    <div th:replace="layout/sidebar :: sidebar"></div>
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Gestión de Cursos</h2>
+                <p>Administra los cursos enviados por los docentes.</p>
+            </div>
+        </div>
+
+        <!-- MENSAJE DE CURSO APROBADO -->
+        <div class="mensaje-exito" th:if="${param.aprobado}">
+            <i class="bi bi-check-circle-fill"></i>
+            Curso aprobado correctamente.
+        </div>
+
+        <!-- MENSAJE DE CURSO RECHAZADO -->
+        <div class="mensaje-error" th:if="${param.rechazado}">
+            <i class="bi bi-x-circle-fill"></i>
+            Curso rechazado correctamente.
+        </div>
+
+        <!-- BUSCADOR VISUAL -->
+        <div class="toolbar">
+            <input type="text" placeholder="Buscar curso...">
+        </div>
+
+        <!-- TABLA -->
+        <div class="table-container">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Curso</th>
+                        <th>Categoría</th>
+                        <th>Docente</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="curso : ${cursos}">
+                        <!-- ID -->
+                        <td th:text="${curso.idCurso}">1</td>
+
+                        <!-- TÍTULO -->
+                        <td>
+                            <strong th:text="${curso.titulo}">Nombre del curso</strong>
+                        </td>
+
+                        <!-- CATEGORÍA -->
+                        <td th:text="${curso.categoria != null ? curso.categoria.nombreCategoria : 'Sin categoría'}">Categoría</td>
+
+                        <!-- DOCENTE -->
+                        <td th:text="${curso.docente != null ? curso.docente.nombres + ' ' + curso.docente.apellidos : 'Sin docente'}">Docente</td>
+
+                        <!-- ESTADO -->
+                        <td>
+                            <span th:if="${curso.estado == 'APROBADO'}" class="estado curso-aprobado">Aprobado</span>
+                            <span th:if="${curso.estado == 'PENDIENTE'}" class="estado curso-pendiente">Pendiente</span>
+                            <span th:if="${curso.estado == 'RECHAZADO'}" class="estado curso-rechazado">Rechazado</span>
+                        </td>
+
+                        <!-- FECHA -->
+                        <td th:text="${curso.fechaCreacion != null ? #temporals.format(curso.fechaCreacion, 'dd/MM/yyyy') : 'Sin fecha'}">15/07/2026</td>
+
+                        <!-- ACCIONES -->
+                        <td class="acciones">
+                            <!-- VER CURSO -->
+                            <a th:href="@{/admin/cursos/ver/{id}(id=${curso.idCurso})}" class="accion ver" title="Ver curso">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <!-- APROBAR -->
+                            <form th:if="${curso.estado != 'APROBADO'}" 
+                                  th:action="@{/admin/cursos/aprobar/{id}(id=${curso.idCurso})}" 
+                                  method="post" 
+                                  class="form-accion">
+                                <button type="submit" class="accion aprobar" title="Aprobar curso">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </button>
+                            </form>
+
+                            <!-- RECHAZAR -->
+                            <form th:if="${curso.estado != 'RECHAZADO'}" 
+                                  th:action="@{/admin/cursos/rechazar/{id}(id=${curso.idCurso})}" 
+                                  method="post" 
+                                  class="form-accion">
+                                <button type="submit" class="accion rechazar" title="Rechazar curso">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <!-- CUANDO NO HAY CURSOS -->
+                    <tr th:if="${#lists.isEmpty(cursos)}">
+                        <td colspan="7" class="sin-registros">
+                            No hay cursos registrados.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

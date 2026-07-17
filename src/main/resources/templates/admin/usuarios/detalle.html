@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de Usuario | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar :: sidebar"></div>
+
+    <main class="contenido">
+        <!-- CABECERA DE LA PÁGINA -->
+        <div class="page-header">
+            <div>
+                <h2>Detalle del Usuario</h2>
+                <p>Información registrada en EduOnline.</p>
+            </div>
+            <a th:href="@{/admin/usuarios}" class="btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+
+        <!-- TARJETA DE DETALLE -->
+        <div class="detalle-card">
+            <!-- SECCIÓN AVATAR / FOTO -->
+            <div class="detalle-avatar">
+                <img th:if="${usuario.fotoPerfilUrl != null and !usuario.fotoPerfilUrl.isEmpty()}"
+                     th:src="${usuario.fotoPerfilUrl}"
+                     alt="Foto de perfil">
+
+                <div th:if="${usuario.fotoPerfilUrl == null or usuario.fotoPerfilUrl.isEmpty()}"
+                     class="avatar-inicial">
+                    <span th:text="${#strings.substring(usuario.nombres, 0, 1)}">U</span>
+                </div>
+            </div>
+
+            <!-- INFORMACIÓN ESPECÍFICA -->
+            <div class="detalle-info">
+                <h2 th:text="${usuario.nombres + ' ' + usuario.apellidos}">Nombre del usuario</h2>
+
+                <div class="detalle-grid">
+                    <div>
+                        <span>Código</span>
+                        <strong th:text="${usuario.codigo}"></strong>
+                    </div>
+
+                    <div>
+                        <span>DNI</span>
+                        <strong th:text="${usuario.dni}"></strong>
+                    </div>
+
+                    <div>
+                        <span>Correo</span>
+                        <strong th:text="${usuario.correo}"></strong>
+                    </div>
+
+                    <div>
+                        <span>Teléfono</span>
+                        <strong th:text="${usuario.telefono != null and !usuario.telefono.isEmpty() ? usuario.telefono : 'No registrado'}"></strong>
+                    </div>
+
+                    <div>
+                        <span>Rol</span>
+                        <strong th:text="${usuario.role.nombreRol}"></strong>
+                    </div>
+
+                    <div>
+                        <span>Estado</span>
+                        <strong th:class="${usuario.activo} ? 'estado activo' : 'estado inactivo'"
+                                th:text="${usuario.activo} ? 'Activo' : 'Inactivo'">
+                        </strong>
+                    </div>
+                </div>
+
+                <!-- ACCIONES -->
+                <div class="form-actions">
+                    <a th:href="@{/admin/usuarios/editar/{codigo}(codigo=${usuario.codigo})}" class="btn-guardar">
+                        <i class="bi bi-pencil-square"></i> Editar Usuario
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Materiales | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar-alumno :: sidebarAlumno"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Materiales</h2>
+                <p th:text="${modulo.tituloModulo}">Módulo</p>
+            </div>
+        </div>
+
+        <!-- TABLA DE MATERIALES -->
+        <table class="tabla" th:if="${not #lists.isEmpty(materiales)}">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Tipo</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="material : ${materiales}">
+                    <td th:text="${material.tituloMaterial}">Título</td>
+                    <td>
+                        <span th:text="${material.tipo}">Tipo</span>
+                    </td>
+                    <td>
+                        <a th:href="${material.archivoUrl}" target="_blank" class="btn-primary">
+                            <i class="bi bi-box-arrow-up-right"></i> Abrir
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- VISTA VACÍA (Si no hay materiales) -->
+        <div class="sin-cursos" th:if="${#lists.isEmpty(materiales)}">
+            <i class="bi bi-folder-x"></i>
+            <h3>No hay materiales disponibles</h3>
+            <p>Este módulo aún no cuenta con archivos cargados por el docente.</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

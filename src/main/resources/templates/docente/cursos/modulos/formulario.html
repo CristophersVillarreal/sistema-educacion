@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${modoEdicion} ? 'Editar Módulo | EduOnline' : 'Nuevo Módulo | EduOnline'">Módulo | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar-docente :: sidebarDocente"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2 th:text="${modoEdicion} ? 'Editar Módulo' : 'Nuevo Módulo'">Nuevo Módulo</h2>
+                <p>Curso: <strong th:text="${curso.titulo}">Nombre del curso</strong></p>
+            </div>
+            <a th:href="@{/docente/cursos/{idCurso}/modulos(idCurso=${curso.idCurso})}" class="btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="form-card">
+            <form th:action="@{/docente/cursos/{idCurso}/modulos/guardar(idCurso=${curso.idCurso})}" th:object="${modulo}" method="post">
+                <input type="hidden" th:field="*{idModulo}">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Orden del módulo</label>
+                        <input type="number" th:field="*{orden}" min="1" placeholder="Ejemplo: 1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Título del módulo</label>
+                        <input type="text" th:field="*{tituloModulo}" placeholder="Ejemplo: Introducción" required>
+                    </div>
+
+                    <div class="form-group form-full">
+                        <label>Descripción</label>
+                        <textarea th:field="*{descripcionModulo}" rows="6" placeholder="Describe el contenido del módulo" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/docente/cursos/{idCurso}/modulos(idCurso=${curso.idCurso})}" class="btn-cancelar">Cancelar</a>
+                    <button type="submit" class="btn-guardar">
+                        <i class="bi bi-floppy"></i>
+                        <span th:text="${modoEdicion} ? 'Actualizar Módulo' : 'Guardar Módulo'">Guardar Módulo</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

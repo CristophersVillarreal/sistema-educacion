@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar :: sidebar"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Gestión de Usuarios</h2>
+                <p>Administra los usuarios registrados en EduOnline.</p>
+            </div>
+            <a th:href="@{/admin/usuarios/nuevo}" class="btn-primary">
+                <i class="bi bi-plus-circle"></i> Nuevo Usuario
+            </a>
+        </div>
+
+        <!-- MENSAJE DE ÉXITO -->
+        <div class="mensaje-exito" th:if="${param.guardado}">
+            <i class="bi bi-check-circle-fill"></i> Usuario registrado correctamente.
+        </div>
+
+        <!-- BUSCADOR -->
+        <div class="toolbar">
+            <input type="text" placeholder="Buscar usuario...">
+        </div>
+
+        <!-- TABLA -->
+        <div class="table-container">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="usuario : ${usuarios}">
+                        <td th:text="${usuario.codigo}"></td>
+                        <td th:text="${usuario.nombres + ' ' + usuario.apellidos}">Nombre Completo</td>
+                        <td th:text="${usuario.correo}"></td>
+                        <td th:text="${usuario.role.nombreRol}">Rol</td>
+                        <td>
+                            <span th:class="${usuario.activo ? 'estado activo' : 'estado inactivo'}"
+                                  th:text="${usuario.activo ? 'Activo' : 'Inactivo'}">Activo</span>
+                        </td>
+                        <td>
+                            <!-- EDITAR -->
+                            <a th:href="@{/admin/usuarios/editar/{codigo}(codigo=${usuario.codigo})}" 
+                               class="accion editar" title="Editar">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+
+                            <!-- VER -->
+                            <a th:href="@{/admin/usuarios/ver/{codigo}(codigo=${usuario.codigo})}" 
+                               class="accion ver" title="Ver usuario">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <!-- ACTIVAR / DESACTIVAR -->
+                            <form th:action="@{/admin/usuarios/estado/{codigo}(codigo=${usuario.codigo})}" 
+                                  method="post" class="form-accion" style="display: inline-block;">
+                                <button type="submit" class="accion eliminar" 
+                                        th:title="${usuario.activo ? 'Desactivar usuario' : 'Activar usuario'}">
+                                    <i th:class="${usuario.activo ? 'bi bi-person-x-fill' : 'bi bi-person-check-fill'}"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Cursos | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar-alumno :: sidebarAlumno"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Mis Cursos</h2>
+                <p>Consulta los cursos en los que estás matriculado.</p>
+            </div>
+        </div>
+
+        <!-- GRID DE CURSOS MATRICULADOS -->
+        <div class="cursos-grid" th:if="${not #lists.isEmpty(matriculas)}">
+            <div class="curso-card" th:each="matricula : ${matriculas}">
+                <!-- Imagen de Portada -->
+                <div class="curso-card-imagen">
+                    <img th:if="${matricula.curso.imagenPortadaUrl != null and !matricula.curso.imagenPortadaUrl.isEmpty()}" 
+                         th:src="${matricula.curso.imagenPortadaUrl}" 
+                         alt="Portada del curso">
+                    <div th:if="${matricula.curso.imagenPortadaUrl == null or matricula.curso.imagenPortadaUrl.isEmpty()}" 
+                         class="curso-card-sin-imagen">
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                    </div>
+                </div>
+
+                <!-- Contenido del Curso -->
+                <div class="curso-card-contenido">
+                    <span class="curso-categoria" 
+                          th:text="${matricula.curso.categoria != null ? matricula.curso.categoria.nombreCategoria : 'Sin categoría'}">
+                        Categoría
+                    </span>
+
+                    <h3 th:text="${matricula.curso.titulo}">Curso</h3>
+                    <p th:text="${matricula.curso.descripcion}">Descripción</p>
+
+                    <!-- Docente -->
+                    <div class="curso-docente">
+                        <i class="bi bi-person-workspace"></i>
+                        <span th:text="${matricula.curso.docente != null ? matricula.curso.docente.nombres + ' ' + matricula.curso.docente.apellidos : 'Sin docente'}">
+                            Docente
+                        </span>
+                    </div>
+
+                    <!-- Barra de Progreso -->
+                    <div class="avance-curso">
+                        <div class="avance-texto">
+                            <span>Progreso</span>
+                            <strong th:text="${matricula.porcentajeAvance != null ? matricula.porcentajeAvance + '%' : '0%'}">0%</strong>
+                        </div>
+                        <div class="barra-avance">
+                            <div class="barra-avance-relleno" 
+                                 th:style="'width: ' + (${matricula.porcentajeAvance != null ? matricula.porcentajeAvance : 0}) + '%'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Acción -->
+                    <a th:href="@{/alumno/cursos/{idCurso}(idCurso=${matricula.curso.idCurso})}" class="btn-matricular">
+                        <i class="bi bi-play-circle-fill"></i> Entrar al Curso
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA VACÍA (Si no está matriculado en nada) -->
+        <div class="sin-cursos" th:if="${#lists.isEmpty(matriculas)}">
+            <i class="bi bi-journal-x"></i>
+            <h3>No tienes cursos matriculados</h3>
+            <p>Explora los cursos disponibles y matricúlate.</p>
+            <a th:href="@{/alumno/cursos/explorar}" class="btn-primary">
+                Explorar Cursos
+            </a>
+        </div>
+    </main>
+</div>
+</body>
+</html>

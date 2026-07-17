@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${modoEdicion} ? 'Editar Categoría | EduOnline' : 'Nueva Categoría | EduOnline'">Categoría | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar :: sidebar"></div>
+
+    <main class="contenido">
+        <div class="page-header">
+            <div>
+                <h2 th:text="${modoEdicion} ? 'Editar Categoría' : 'Nueva Categoría'">Nueva Categoría</h2>
+                <p th:text="${modoEdicion} ? 'Modifica la información de la categoría.' : 'Registra una categoría para organizar los cursos.'"></p>
+            </div>
+            <a th:href="@{/admin/categorias}" class="btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+
+        <div class="form-card">
+            <form th:action="@{/admin/categorias/guardar}" th:object="${categoria}" method="post">
+                <!-- Mantiene el ID al editar -->
+                <input type="hidden" th:field="*{idCategoria}">
+
+                <div class="form-group">
+                    <label>Nombre de la categoría</label>
+                    <input type="text" th:field="*{nombreCategoria}" placeholder="Ejemplo: Desarrollo de Software" required>
+                </div>
+
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Descripción</label>
+                    <textarea th:field="*{descripcion}" rows="5" placeholder="Ingrese una descripción"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/admin/categorias}" class="btn-cancelar">Cancelar</a>
+                    <button type="submit" class="btn-guardar">
+                        <i class="bi bi-floppy"></i>
+                        <span th:text="${modoEdicion} ? 'Actualizar Categoría' : 'Guardar Categoría'">Guardar Categoría</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

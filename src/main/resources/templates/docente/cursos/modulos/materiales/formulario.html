@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${modoEdicion} ? 'Editar Material | EduOnline' : 'Nuevo Material | EduOnline'">Material | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar-docente :: sidebarDocente"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2 th:text="${modoEdicion} ? 'Editar Material' : 'Nuevo Material'">Nuevo Material</h2>
+                <p>Módulo: <strong th:text="${modulo.tituloModulo}">Nombre del Módulo</strong></p>
+            </div>
+            <a th:href="@{/docente/cursos/{idCurso}/modulos/{idModulo}/materiales(idCurso=${curso.idCurso}, idModulo=${modulo.idModulo})}" class="btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="form-card">
+            <form th:action="@{/docente/cursos/{idCurso}/modulos/{idModulo}/materiales/guardar(idCurso=${curso.idCurso}, idModulo=${modulo.idModulo})}" th:object="${material}" method="post">
+                <input type="hidden" th:field="*{idMaterial}">
+                <input type="hidden" th:field="*{fechaSubida}">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Título del material</label>
+                        <input type="text" th:field="*{tituloMaterial}" placeholder="Ejemplo: Guía de instalación" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <select th:field="*{tipo}" required>
+                            <option value="">Seleccione un tipo</option>
+                            <option value="PDF">PDF</option>
+                            <option value="VIDEO">Video</option>
+                            <option value="ENLACE">Enlace</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group form-full">
+                        <label>URL del archivo o recurso</label>
+                        <input type="text" th:field="*{archivoUrl}" placeholder="https://ejemplo.com/material.pdf" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/docente/cursos/{idCurso}/modulos/{idModulo}/materiales(idCurso=${curso.idCurso}, idModulo=${modulo.idModulo})}" class="btn-cancelar">Cancelar</a>
+                    <button type="submit" class="btn-guardar">
+                        <i class="bi bi-floppy"></i>
+                        <span th:text="${modoEdicion} ? 'Actualizar Material' : 'Guardar Material'">Guardar Material</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

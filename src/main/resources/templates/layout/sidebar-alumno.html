@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="sidebarAlumno">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>
+                <a th:href="@{/inicio}" class="logo-link">
+                    Edu<span>Online</span>
+                </a>
+            </h2>
+            <small>Panel del Alumno</small>
+        </div>
+
+        <ul class="menu">
+            <li th:classappend="${paginaActiva == 'dashboard'} ? 'active' : ''">
+                <a th:href="@{/alumno/dashboard}">
+                    <i class="bi bi-grid-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li th:classappend="${paginaActiva == 'misCursos'} ? 'active' : ''">
+                <a th:href="@{/alumno/cursos}">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                    <span>Mis Cursos</span>
+                </a>
+            </li>
+
+            <li th:classappend="${paginaActiva == 'explorar'} ? 'active' : ''">
+                <a th:href="@{/alumno/cursos/explorar}">
+                    <i class="bi bi-compass-fill"></i>
+                    <span>Explorar Cursos</span>
+                </a>
+            </li>
+
+            <li th:classappend="${paginaActiva == 'certificados'} ? 'active' : ''">
+                <a th:href="@{/alumno/certificados}">
+                    <i class="bi bi-award-fill"></i>
+                    <span>Certificados</span>
+                </a>
+            </li>
+
+            <li th:classappend="${paginaActiva == 'perfil'} ? 'active' : ''">
+                <a th:href="@{/alumno/perfil}">
+                    <i class="bi bi-person-circle"></i>
+                    <span>Perfil</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <p>
+                <i class="bi bi-shield-check"></i>
+                EduOnline v1.0
+            </p>
+        </div>
+    </aside>
+</div>
+</body>
+</html>

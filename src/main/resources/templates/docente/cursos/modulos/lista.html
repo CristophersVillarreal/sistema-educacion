@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Módulos del Curso | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar-docente :: sidebarDocente"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Módulos del Curso</h2>
+                <p>Curso: <strong th:text="${curso.titulo}">Nombre del curso</strong></p>
+            </div>
+            <div class="acciones-cabecera">
+                <a th:href="@{/docente/cursos}" class="btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+                <a th:href="@{/docente/cursos/{idCurso}/modulos/nuevo(idCurso=${curso.idCurso})}" class="btn-primary">
+                    <i class="bi bi-plus-circle"></i> Nuevo Módulo
+                </a>
+            </div>
+        </div>
+
+        <!-- MENSAJE DE ÉXITO -->
+        <div class="mensaje-exito" th:if="${param.guardado}">
+            <i class="bi bi-check-circle-fill"></i> Módulo guardado correctamente.
+        </div>
+
+        <!-- TABLA DE MÓDULOS -->
+        <div class="table-container">
+            <table class="tabla">
+                <thead>
+                <tr>
+                    <th>Orden</th>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- RECORRER MÓDULOS -->
+                <tr th:each="modulo : ${modulos}">
+                    <td>
+                        <span class="orden-modulo" th:text="${modulo.orden}">1</span>
+                    </td>
+                    <td>
+                        <strong th:text="${modulo.tituloModulo}">Título</strong>
+                    </td>
+                    <td th:text="${modulo.descripcionModulo}">Descripción</td>
+                    <td class="acciones">
+                        <!-- EDITAR MÓDULO -->
+                        <a th:href="@{/docente/cursos/{idCurso}/modulos/editar/{idModulo}(idCurso=${curso.idCurso}, idModulo=${modulo.idModulo})}" class="accion editar" title="Editar módulo">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+
+                        <!-- GESTIONAR MATERIALES -->
+                        <a th:href="@{/docente/cursos/{idCurso}/modulos/{idModulo}/materiales(idCurso=${curso.idCurso}, idModulo=${modulo.idModulo})}" class="accion materiales" title="Gestionar materiales">
+                            <i class="bi bi-folder-fill"></i>
+                        </a>
+                    </td>
+                </tr>
+
+                <!-- SI NO HAY REGISTROS -->
+                <tr th:if="${#lists.isEmpty(modulos)}">
+                    <td colspan="4" class="sin-registros">Este curso todavía no tiene módulos.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

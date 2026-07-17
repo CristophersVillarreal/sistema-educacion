@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${modoEdicion} ? 'Editar Curso | EduOnline' : 'Nuevo Curso | EduOnline'">Curso | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar :: sidebar"></div>
+
+    <main class="contenido">
+        <div class="page-header">
+            <div>
+                <h2 th:text="${modoEdicion} ? 'Editar Curso' : 'Nuevo Curso'">Nuevo Curso</h2>
+                <p th:text="${modoEdicion} ? 'Modifica la información del curso.' : 'Registra un nuevo curso en EduOnline.'"></p>
+            </div>
+            <a th:href="@{/admin/cursos}" class="btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+
+        <div class="form-card">
+            <form th:action="@{/admin/cursos/guardar}" th:object="${curso}" method="post">
+                <!-- MANTENER DATOS AL EDITAR -->
+                <input type="hidden" th:field="*{idCurso}">
+                <input type="hidden" th:field="*{fechaCreacion}">
+
+                <div class="form-grid">
+                    <!-- TITULO -->
+                    <div class="form-group">
+                        <label>Título del Curso</label>
+                        <input type="text" th:field="*{titulo}" placeholder="Ejemplo: Java desde cero" required>
+                    </div>
+
+                    <!-- CATEGORIA -->
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select name="idCategoria" required>
+                            <option value="">Seleccione una categoría</option>
+                            <option th:each="categoria : ${categorias}"
+                                    th:value="${categoria.idCategoria}"
+                                    th:text="${categoria.nombreCategoria}"
+                                    th:selected="${curso.categoria != null and curso.categoria.idCategoria == categoria.idCategoria}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- DOCENTE -->
+                    <div class="form-group">
+                        <label>Docente Responsable</label>
+                        <select name="codigoDocente" required>
+                            <option value="">Seleccione un docente</option>
+                            <option th:each="docente : ${docentes}"
+                                    th:value="${docente.codigo}"
+                                    th:text="${docente.codigo + ' - ' + docente.nombres + ' ' + docente.apellidos}"
+                                    th:selected="${curso.docente != null and curso.docente.codigo == docente.codigo}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- ESTADO -->
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select th:field="*{estado}" required>
+                            <option value="PENDIENTE">Pendiente</option>
+                            <option value="APROBADO">Aprobado</option>
+                            <option value="RECHAZADO">Rechazado</option>
+                        </select>
+                    </div>
+
+                    <!-- IMAGEN -->
+                    <div class="form-group form-full">
+                        <label>URL de la Imagen</label>
+                        <input type="url" th:field="*{imagenPortadaUrl}" placeholder="https://ejemplo.com/imagen.jpg">
+                    </div>
+
+                    <!-- DESCRIPCION -->
+                    <div class="form-group form-full">
+                        <label>Descripción</label>
+                        <textarea th:field="*{descripcion}" rows="6" placeholder="Describe el contenido del curso." required></textarea>
+                    </div>
+                </div>
+
+                <!-- BOTONES -->
+                <div class="form-actions">
+                    <a th:href="@{/admin/cursos}" class="btn-cancelar">Cancelar</a>
+                    <button type="submit" class="btn-guardar">
+                        <i class="bi bi-floppy"></i>
+                        <span th:text="${modoEdicion} ? 'Actualizar Curso' : 'Guardar Curso'">Guardar Curso</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

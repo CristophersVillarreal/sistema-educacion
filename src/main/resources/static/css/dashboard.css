@@ -1,0 +1,284 @@
+.main-content{
+    margin-left:270px;
+    margin-top:75px;
+    padding:35px;
+    background:#f5f8fc;
+    min-height:100vh;
+
+}
+
+/*==========================================
+            BIENVENIDA
+==========================================*/
+
+.welcome{
+    margin-bottom:35px;
+
+}
+
+.welcome h1{
+    font-size:34px;
+    color:#0d3b66;
+    margin-bottom:10px;
+
+}
+
+.welcome p{
+    color:#6c757d;
+    font-size:17px;
+
+}
+
+/*==========================================
+                TARJETAS
+==========================================*/
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    transition:.30s;
+    cursor:pointer;
+
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,.10);
+
+}
+
+.card h3{
+    color:#6c757d;
+    font-size:17px;
+
+}
+
+.card h2{
+    margin-top:12px;
+    font-size:36px;
+    color:#0d3b66;
+
+}
+
+.card i{
+    font-size:55px;
+    color:#2fa7d7;
+
+}
+
+/*==========================================
+        GRID INFERIOR
+==========================================*/
+
+.dashboard-grid{
+    margin-top:35px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+
+}
+
+.panel{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+
+}
+
+/*==========================================
+        PANEL HEADER
+==========================================*/
+
+.panel-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+
+}
+
+.panel-header h2{
+    color:#0d3b66;
+
+}
+
+.panel-header a{
+    text-decoration:none;
+    color:#2196f3;
+    font-weight:bold;
+
+}
+
+/*==========================================
+        TABLA
+==========================================*/
+
+table{
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+th{
+    background:#eef5fb;
+    padding:15px;
+    text-align:left;
+
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #ececec;
+
+}
+
+.status{
+    padding:7px 15px;
+    border-radius:30px;
+    color:white;
+    font-size:13px;
+
+}
+
+.status.active {
+    background: #10b981;
+}
+
+.status.inactive {
+    background: #f59e0b;
+}
+
+/*==========================================
+        ACTIVIDAD
+==========================================*/
+
+.activity{
+    list-style:none;
+
+}
+
+.activity li{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:15px 0;
+    border-bottom:1px solid #ececec;
+
+}
+
+.activity i{
+    color:#2196f3;
+    font-size:20px;
+
+}
+
+/*==========================================
+            ACTIVIDAD RECIENTE
+==========================================*/
+
+.actividad-reciente {
+    margin-top: 35px;
+}
+
+.actividad-lista {
+    background: white;
+    border-radius: 14px;
+    padding: 10px 25px;
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.06);
+}
+
+.actividad-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.actividad-item:last-child {
+    border-bottom: none;
+}
+
+.actividad-icono {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #eaf4fb;
+    color: #2494ea;
+
+    font-size: 21px;
+}
+
+.actividad-contenido {
+    flex: 1;
+}
+
+.actividad-contenido strong {
+    color: #0d3b66;
+}
+
+.actividad-contenido p {
+    color: #64748b;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.actividad-fecha {
+    min-width: 90px;
+    text-align: right;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.actividad-fecha span {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.actividad-fecha small {
+    color: #94a3b8;
+}
+
+.sin-actividad {
+    padding: 35px;
+    text-align: center;
+    color: #64748b;
+}
+
+.sin-actividad i {
+    display: block;
+    margin-bottom: 10px;
+    color: #2494ea;
+    font-size: 35px;
+}
+
+@media (max-width: 700px) {
+
+    .actividad-fecha {
+        display: none;
+    }
+}

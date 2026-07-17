@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Alumno | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar-alumno :: sidebarAlumno"></div>
+
+    <main class="contenido">
+        <!-- CABECERA PRINCIPAL -->
+        <div class="page-header">
+            <div>
+                <h2>Panel del Alumno</h2>
+                <p>Resumen de tus cursos y progreso en EduOnline.</p>
+            </div>
+            <a th:href="@{/alumno/cursos/explorar}" class="btn-primary">
+                <i class="bi bi-compass-fill"></i> Explorar Cursos
+            </a>
+        </div>
+
+        <!-- TARJETAS DE REPORTE / ESTADÍSTICAS -->
+        <section class="reporte-grid">
+            <div class="reporte-card">
+                <i class="bi bi-journal-bookmark-fill"></i>
+                <div>
+                    <span>Mis cursos</span>
+                    <strong th:text="${totalCursos}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card pendiente">
+                <i class="bi bi-hourglass-split"></i>
+                <div>
+                    <span>En progreso</span>
+                    <strong th:text="${cursosEnProgreso}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card aprobado">
+                <i class="bi bi-check-circle-fill"></i>
+                <div>
+                    <span>Completados</span>
+                    <strong th:text="${cursosCompletados}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card">
+                <i class="bi bi-award-fill"></i>
+                <div>
+                    <span>Certificados</span>
+                    <strong th:text="${totalCertificados}">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CONTINUAR APRENDIENDO -->
+        <div class="dashboard-seccion">
+            <div class="page-header">
+                <div>
+                    <h2>Continúa aprendiendo</h2>
+                    <p>Retoma tus cursos pendientes.</p>
+                </div>
+                <a th:href="@{/alumno/cursos}" class="btn-secondary">
+                    Ver mis cursos
+                </a>
+            </div>
+
+            <!-- GRID DE CURSOS EN PROGRESO -->
+            <div class="cursos-grid" th:if="${not #lists.isEmpty(continuarAprendiendo)}">
+                <div class="curso-card" th:each="matricula : ${continuarAprendiendo}">
+                    <!-- Imagen de Portada -->
+                    <div class="curso-card-imagen">
+                        <img th:if="${matricula.curso.imagenPortadaUrl != null and !matricula.curso.imagenPortadaUrl.isEmpty()}" 
+                             th:src="${matricula.curso.imagenPortadaUrl}" 
+                             alt="Portada del curso">
+                        <div th:if="${matricula.curso.imagenPortadaUrl == null or matricula.curso.imagenPortadaUrl.isEmpty()}" 
+                             class="curso-card-sin-imagen">
+                            <i class="bi bi-journal-bookmark-fill"></i>
+                        </div>
+                    </div>
+
+                    <!-- Contenido del Curso -->
+                    <div class="curso-card-contenido">
+                        <span class="curso-categoria" 
+                              th:text="${matricula.curso.categoria != null ? matricula.curso.categoria.nombreCategoria : 'Sin categoría'}">
+                            Categoría
+                        </span>
+                        
+                        <h3 th:text="${matricula.curso.titulo}">Curso</h3>
+
+                        <!-- Barra de Progreso -->
+                        <div class="avance-curso">
+                            <div class="avance-texto">
+                                <span>Progreso</span>
+                                <strong th:text="${matricula.porcentajeAvance != null ? matricula.porcentajeAvance + '%' : '0%'}">0%</strong>
+                            </div>
+                            <div class="barra-avance">
+                                <div class="barra-avance-relleno" 
+                                     th:style="'width: ' + (${matricula.porcentajeAvance != null ? matricula.porcentajeAvance : 0}) + '%'">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Acción -->
+                        <a th:href="@{/alumno/cursos/{idCurso}(idCurso=${matricula.curso.idCurso})}" class="btn-matricular">
+                            <i class="bi bi-play-circle-fill"></i> Continuar Curso
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA VACÍA (Si no hay cursos pendientes) -->
+            <div class="sin-cursos" th:if="${#lists.isEmpty(continuarAprendiendo)}">
+                <i class="bi bi-check-circle-fill"></i>
+                <h3>No tienes cursos pendientes</h3>
+                <p>Explora nuevos cursos disponibles.</p>
+                <a th:href="@{/alumno/cursos/explorar}" class="btn-primary">
+                    Explorar Cursos
+                </a>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

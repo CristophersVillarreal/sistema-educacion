@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Alumnos Matriculados | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar-docente :: sidebarDocente"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Alumnos Matriculados</h2>
+                <p>Curso: <strong th:text="${curso.titulo}">Nombre del curso</strong></p>
+            </div>
+            <a th:href="@{/docente/cursos}" class="btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+
+        <!-- TABLA DE MATRÍCULAS -->
+        <div class="table-container">
+            <table class="tabla">
+                <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Alumno</th>
+                    <th>Correo</th>
+                    <th>Fecha de matrícula</th>
+                    <th>Avance</th>
+                    <th>Estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- RECORRER MATRÍCULAS -->
+                <tr th:each="matricula : ${matriculas}">
+                    <td th:text="${matricula.alumno.codigo}">ALU0001</td>
+                    <td th:text="${matricula.alumno.nombres + ' ' + matricula.alumno.apellidos}">Nombre</td>
+                    <td th:text="${matricula.alumno.correo}">correo@eduonline.com</td>
+                    <td th:text="${matricula.fechaMatricula != null ? #temporals.format(matricula.fechaMatricula, 'dd/MM/yyyy') : 'Sin fecha'}"></td>
+                    <td th:text="${matricula.porcentajeAvance != null ? matricula.porcentajeAvance + '%' : '0%'}">0%</td>
+                    <td>
+                        <span th:if="${matricula.completado != null and matricula.completado}" class="estado activo">Completado</span>
+                        <span th:if="${matricula.completado == null or !matricula.completado}" class="estado curso-pendiente">En progreso</span>
+                    </td>
+                </tr>
+
+                <!-- SI NO HAY REGISTROS -->
+                <tr th:if="${#lists.isEmpty(matriculas)}">
+                    <td colspan="6" class="sin-registros">Este curso todavía no tiene alumnos matriculados.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="sidebarDocente">
+    <aside class="sidebar">
+        <!-- LOGO -->
+        <div class="sidebar-logo">
+            <h2>
+                <a th:href="@{/inicio}" class="logo-link">
+                    Edu<span>Online</span>
+                </a>
+            </h2>
+            <small>Panel del Docente</small>
+        </div>
+
+        <!-- MENÚ -->
+        <ul class="menu">
+            <!-- DASHBOARD -->
+            <li th:classappend="${paginaActiva == 'dashboard'} ? 'active' : ''">
+                <a th:href="@{/docente/dashboard}">
+                    <i class="bi bi-grid-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <!-- MIS CURSOS -->
+            <li th:classappend="${paginaActiva == 'cursos'} ? 'active' : ''">
+                <a th:href="@{/docente/cursos}">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                    <span>Mis Cursos</span>
+                </a>
+            </li>
+
+            <!-- CREAR CURSO -->
+            <li th:classappend="${paginaActiva == 'crearCurso'} ? 'active' : ''">
+                <a th:href="@{/docente/cursos/nuevo}">
+                    <i class="bi bi-plus-square-fill"></i>
+                    <span>Crear Curso</span>
+                </a>
+            </li>
+
+            <!-- PERFIL -->
+            <li th:classappend="${paginaActiva == 'perfil'} ? 'active' : ''">
+                <a th:href="@{/docente/perfil}">
+                    <i class="bi bi-person-circle"></i>
+                    <span>Perfil</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- FOOTER -->
+        <div class="sidebar-footer">
+            <p>
+                <i class="bi bi-shield-check"></i>
+                EduOnline v1.0
+            </p>
+        </div>
+    </aside>
+</div>
+</body>
+</html>

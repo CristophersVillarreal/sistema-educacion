@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del Curso | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar :: sidebar"></div>
+
+    <main class="contenido">
+        <div class="page-header">
+            <div>
+                <h2>Detalle del Curso</h2>
+                <p>Información registrada en EduOnline.</p>
+            </div>
+            <a th:href="@{/admin/cursos}" class="btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+
+        <div class="curso-detalle-card">
+            <div class="curso-portada">
+                <img th:if="${curso.imagenPortadaUrl != null and !curso.imagenPortadaUrl.isEmpty()}"
+                     th:src="${curso.imagenPortadaUrl}"
+                     alt="Portada del curso">
+
+                <div th:if="${curso.imagenPortadaUrl == null or curso.imagenPortadaUrl.isEmpty()}"
+                     class="curso-sin-imagen">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                </div>
+            </div>
+
+            <div class="curso-informacion">
+                <div class="curso-titulo">
+                    <div>
+                        <h1 th:text="${curso.titulo}">Título del curso</h1>
+                        <p th:text="${curso.descripcion}">Descripción del curso</p>
+                    </div>
+
+                    <span th:if="${curso.estado == 'APROBADO'}" class="estado curso-aprobado">Aprobado</span>
+                    <span th:if="${curso.estado == 'PENDIENTE'}" class="estado curso-pendiente">Pendiente</span>
+                    <span th:if="${curso.estado == 'RECHAZADO'}" class="estado curso-rechazado">Rechazado</span>
+                </div>
+
+                <div class="detalle-grid">
+                    <div>
+                        <span>ID del curso</span>
+                        <strong th:text="${curso.idCurso}"></strong>
+                    </div>
+
+                    <div>
+                        <span>Categoría</span>
+                        <strong th:text="${curso.categoria != null ? curso.categoria.nombreCategoria : 'Sin categoría'}"></strong>
+                    </div>
+
+                    <div>
+                        <span>Docente responsable</span>
+                        <strong th:text="${curso.docente != null ? curso.docente.nombres + ' ' + curso.docente.apellidos : 'Sin docente'}"></strong>
+                    </div>
+
+                    <div>
+                        <span>Fecha de creación</span>
+                        <strong th:text="${curso.fechaCreacion != null ? #temporals.format(curso.fechaCreacion, 'dd/MM/yyyy HH:mm') : 'Sin fecha'}"></strong>
+                    </div>
+                </div>
+
+                <div class="form-actions"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

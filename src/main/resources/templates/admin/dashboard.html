@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<!-- NAVBAR -->
+<div th:replace="layout/navbar :: navbar"></div>
+
+<!-- SIDEBAR -->
+<div th:replace="layout/sidebar :: sidebar"></div>
+
+<!-- CONTENIDO -->
+<main class="main-content">
+    <!-- BIENVENIDA -->
+    <section class="welcome">
+        <h1>¡Bienvenido, Administrador! 👋</h1>
+        <p>Administra cursos, docentes, alumnos y toda la plataforma EduOnline desde un solo lugar.</p>
+    </section>
+
+    <!-- TARJETAS -->
+    <section class="cards">
+        <div class="card">
+            <div>
+                <h3>Cursos</h3>
+                <h2 th:text="${dashboard != null ? dashboard.totalCursos : 0}">0</h2>
+            </div>
+            <i class="bi bi-journal-bookmark-fill"></i>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Docentes</h3>
+                <h2 th:text="${dashboard != null ? dashboard.totalDocentes : 0}">0</h2>
+            </div>
+            <i class="bi bi-person-workspace"></i>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Alumnos</h3>
+                <h2 th:text="${dashboard != null ? dashboard.totalAlumnos : 0}">0</h2>
+            </div>
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>Matrículas</h3>
+                <h2 th:text="${dashboard != null ? dashboard.totalMatriculas : 0}">0</h2>
+            </div>
+            <i class="bi bi-card-checklist"></i>
+        </div>
+    </section>
+
+    <!-- FILA INFERIOR -->
+    <section class="dashboard-grid">
+        <!-- CURSOS RECIENTES -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Cursos Recientes</h2>
+                <a th:href="@{/admin/cursos}">Ver todos</a>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Curso</th>
+                            <th>Docente</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="curso : ${cursosRecientes}">
+                            <td th:text="${curso.titulo}">Nombre del curso</td>
+                            <td th:text="${curso.docente != null ? curso.docente.nombres + ' ' + curso.docente.apellidos : 'Sin docente'}">Docente</td>
+                            <td>
+                                <span th:if="${curso.estado == 'APROBADO'}" class="status active">Aprobado</span>
+                                <span th:if="${curso.estado == 'PENDIENTE'}" class="status pending">Pendiente</span>
+                                <span th:if="${curso.estado == 'RECHAZADO'}" class="status inactive">Rechazado</span>
+                                <span th:if="${curso.estado != 'APROBADO' and curso.estado != 'PENDIENTE' and curso.estado != 'RECHAZADO'}" 
+                                      class="status" th:text="${curso.estado != null ? curso.estado : 'Sin estado'}">Sin estado</span>
+                            </td>
+                        </tr>
+                        <!-- SIN CURSOS -->
+                        <tr th:if="${#lists.isEmpty(cursosRecientes)}">
+                            <td colspan="3" class="sin-registros">No hay cursos recientes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ACTIVIDAD RECIENTE -->
+        <div class="panel actividad-reciente">
+            <div class="panel-header">
+                <div>
+                    <h2>Actividad Reciente</h2>
+                    <p>Últimos movimientos registrados en la plataforma.</p>
+                </div>
+            </div>
+
+            <div class="actividad-lista" th:if="${not #lists.isEmpty(actividadesRecientes)}">
+                <div class="actividad-item" th:each="actividad : ${actividadesRecientes}">
+                    <div class="actividad-icono">
+                        <i th:class="${actividad.icono}"></i>
+                    </div>
+                    <div class="actividad-contenido">
+                        <strong th:text="${actividad.titulo}">Actividad</strong>
+                        <p th:text="${actividad.descripcion}">Descripción de la actividad</p>
+                    </div>
+                    <div class="actividad-fecha" th:if="${actividad.fecha != null}">
+                        <span th:text="${#temporals.format(actividad.fecha, 'dd/MM/yyyy')}">17/07/2026</span>
+                        <small th:text="${#temporals.format(actividad.fecha, 'HH:mm')}">01:04</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIN ACTIVIDAD -->
+            <div class="sin-actividad" th:if="${#lists.isEmpty(actividadesRecientes)}">
+                <i class="bi bi-clock-history"></i>
+                <p>Todavía no hay actividad reciente.</p>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

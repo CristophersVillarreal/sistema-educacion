@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Categorías | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar :: sidebar"></div>
+
+    <main class="contenido">
+        <div class="page-header">
+            <div>
+                <h2>Gestión de Categorías</h2>
+                <p>Administra las categorías disponibles para los cursos.</p>
+            </div>
+            <a th:href="@{/admin/categorias/nueva}" class="btn-primary">
+                <i class="bi bi-plus-circle"></i> Nueva Categoría
+            </a>
+        </div>
+
+        <div class="mensaje-exito" th:if="${param.guardado}">
+            <i class="bi bi-check-circle-fill"></i> Categoría guardada correctamente.
+        </div>
+
+        <div class="table-container">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="categoria : ${categorias}">
+                        <td th:text="${categoria.idCategoria}"></td>
+                        <td th:text="${categoria.nombreCategoria}"></td>
+                        <td th:text="${categoria.descripcion}"></td>
+                        <td class="acciones">
+                            <a th:href="@{/admin/categorias/editar/{id}(id=${categoria.idCategoria})}" class="accion editar" title="Editar categoría">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(categorias)}">
+                        <td colspan="4">No hay categorías registradas.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

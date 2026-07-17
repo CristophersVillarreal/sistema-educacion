@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="navbar">
+    <nav class="navbar">
+        <!-- IZQUIERDA -->
+        <div class="navbar-left">
+            <button type="button" class="menu-toggle">
+                <i class="bi bi-list"></i>
+            </button>
+            <h1 class="logo">Edu<span>Online</span></h1>
+        </div>
+
+        <!-- DERECHA -->
+        <div class="navbar-right">
+            <!-- PERFIL -->
+            <div class="profile" th:if="${usuarioSesion != null}">
+                <!-- FOTO REAL -->
+                <img th:if="${usuarioSesion.fotoPerfilUrl != null and !usuarioSesion.fotoPerfilUrl.isBlank()}" th:src="${usuarioSesion.fotoPerfilUrl}" alt="Foto de perfil">
+
+                <!-- FOTO AUTOMÁTICA -->
+                <img th:if="${usuarioSesion.fotoPerfilUrl == null or usuarioSesion.fotoPerfilUrl.isBlank()}" th:src="@{'https://ui-avatars.com/api/?name=' + ${usuarioSesion.nombres} + '+' + ${usuarioSesion.apellidos}}" alt="Foto de perfil">
+
+                <div class="profile-info">
+                    <h4 th:text="${usuarioSesion.nombres + ' ' + usuarioSesion.apellidos}">Nombre del usuario</h4>
+                    <small th:text="${nombreRolSesion}">Rol</small>
+                </div>
+
+                <!-- CERRAR SESIÓN -->
+                <a th:href="@{/logout}" class="logout-btn" title="Cerrar sesión">
+                    <i class="bi bi-box-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+</div>
+</body>
+</html>

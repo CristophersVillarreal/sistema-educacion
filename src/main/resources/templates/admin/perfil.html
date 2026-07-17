@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <!-- SIDEBAR EXCLUSIVO DEL ADMINISTRADOR -->
+    <div th:replace="layout/sidebar :: sidebar"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Mi Perfil</h2>
+                <p>Consulta y actualiza tus datos personales.</p>
+            </div>
+        </div>
+
+        <!-- MENSAJES -->
+        <div class="mensaje-exito" th:if="${param.actualizado}">
+            <i class="bi bi-check-circle-fill"></i>
+            Perfil actualizado correctamente.
+        </div>
+
+        <div class="mensaje-exito" th:if="${param.passwordActualizada}">
+            <i class="bi bi-check-circle-fill"></i>
+            Contraseña actualizada correctamente.
+        </div>
+
+        <div class="mensaje-error" th:if="${param.passwordIncorrecta}">
+            <i class="bi bi-x-circle-fill"></i>
+            La contraseña actual es incorrecta.
+        </div>
+
+        <div class="mensaje-error" th:if="${param.passwordNoCoincide}">
+            <i class="bi bi-x-circle-fill"></i>
+            Las contraseñas nuevas no coinciden.
+        </div>
+
+        <div class="perfil-grid">
+            <!-- INFORMACIÓN DEL ADMINISTRADOR -->
+            <section class="perfil-card">
+                <div class="perfil-avatar">
+                    <img th:if="${usuario.fotoPerfilUrl != null and !usuario.fotoPerfilUrl.isEmpty()}"
+                         th:src="${usuario.fotoPerfilUrl}"
+                         alt="Foto de perfil">
+                    <div th:if="${usuario.fotoPerfilUrl == null or usuario.fotoPerfilUrl.isEmpty()}"
+                         class="perfil-avatar-inicial">
+                        <span th:text="${#strings.substring(usuario.nombres, 0, 1)}">A</span>
+                    </div>
+                </div>
+
+                <h2 th:text="${usuario.nombres + ' ' + usuario.apellidos}">Nombre del administrador</h2>
+                <span class="perfil-rol">Administrador</span>
+
+                <div class="perfil-datos">
+                    <div>
+                        <span>Código</span>
+                        <strong th:text="${usuario.codigo}">Código</strong>
+                    </div>
+                    <div>
+                        <span>DNI</span>
+                        <strong th:text="${usuario.dni}">DNI</strong>
+                    </div>
+                    <div>
+                        <span>Correo</span>
+                        <strong th:text="${usuario.correo}">Correo</strong>
+                    </div>
+                    <div>
+                        <span>Estado</span>
+                        <strong th:text="${usuario.activo ? 'Activo' : 'Inactivo'}">Activo</strong>
+                    </div>
+                </div>
+            </section>
+
+            <div class="perfil-formularios">
+                <!-- ACTUALIZAR INFORMACIÓN -->
+                <section class="form-card">
+                    <h3>
+                        <i class="bi bi-person-lines-fill"></i>
+                        Información de contacto
+                    </h3>
+
+                    <form th:action="@{/perfil/actualizar}" method="post">
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="text" id="telefono" name="telefono" th:value="${usuario.telefono}" placeholder="Ingrese su teléfono">
+                        </div>
+
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label for="fotoPerfilUrl">URL de foto de perfil</label>
+                            <input type="url" id="fotoPerfilUrl" name="fotoPerfilUrl" th:value="${usuario.fotoPerfilUrl}" placeholder="https://ejemplo.com/foto.jpg">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-guardar">
+                                <i class="bi bi-floppy-fill"></i>
+                                Guardar cambios
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- CAMBIAR CONTRASEÑA -->
+                <section class="form-card">
+                    <h3>
+                        <i class="bi bi-key-fill"></i>
+                        Cambiar contraseña
+                    </h3>
+
+                    <form th:action="@{/perfil/password}" method="post">
+                        <div class="form-group">
+                            <label for="passwordActual">Contraseña actual</label>
+                            <input type="password" id="passwordActual" name="passwordActual" required>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label for="passwordNueva">Nueva contraseña</label>
+                            <input type="password" id="passwordNueva" name="passwordNueva" minlength="4" required>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label for="confirmarPassword">Confirmar contraseña</label>
+                            <input type="password" id="confirmarPassword" name="confirmarPassword" minlength="4" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-password">
+                                <i class="bi bi-shield-lock-fill"></i>
+                                Cambiar contraseña
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

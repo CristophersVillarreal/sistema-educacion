@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Explorar Cursos | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar-alumno :: sidebarAlumno"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Explorar Cursos</h2>
+                <p>Descubre los cursos aprobados disponibles en EduOnline.</p>
+            </div>
+        </div>
+
+        <!-- MENSAJES DE FEEDBACK -->
+        <div class="mensaje-exito" th:if="${param.matriculado}">
+            <i class="bi bi-check-circle-fill"></i> Te matriculaste correctamente en el curso.
+        </div>
+        <div class="mensaje-error" th:if="${param.existente}">
+            <i class="bi bi-info-circle-fill"></i> Ya estás matriculado en este curso.
+        </div>
+
+        <!-- GRILLA DE CURSOS -->
+        <div class="cursos-grid" th:if="${not #lists.isEmpty(cursos)}">
+            <div class="curso-card" th:each="curso : ${cursos}">
+                <!-- Portada del Curso -->
+                <div class="curso-card-imagen">
+                    <img th:if="${curso.imagenPortadaUrl != null and !curso.imagenPortadaUrl.isEmpty()}"
+                         th:src="${curso.imagenPortadaUrl}" alt="Portada del curso">
+                    <div th:if="${curso.imagenPortadaUrl == null or curso.imagenPortadaUrl.isEmpty()}"
+                         class="curso-card-sin-imagen">
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                    </div>
+                </div>
+
+                <!-- Detalles -->
+                <div class="curso-card-contenido">
+                    <span class="curso-categoria" 
+                          th:text="${curso.categoria != null ? curso.categoria.nombreCategoria : 'Sin categoría'}">
+                        Categoría
+                    </span>
+                    <h3 th:text="${curso.titulo}">Nombre del curso</h3>
+                    <p th:text="${curso.descripcion}">Descripción del curso</p>
+
+                    <div class="curso-docente">
+                        <i class="bi bi-person-workspace"></i>
+                        <span th:text="${curso.docente != null ? (curso.docente.nombres + ' ' + curso.docente.apellidos) : 'Sin docente'}">
+                            Docente
+                        </span>
+                    </div>
+
+                    <!-- Acción -->
+                    <form th:action="@{/alumno/cursos/matricular/{idCurso}(idCurso=${curso.idCurso})}" method="post">
+                        <button type="submit" class="btn-matricular">
+                            <i class="bi bi-person-plus-fill"></i> Matricularme
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA VACÍA -->
+        <div class="sin-cursos" th:if="${#lists.isEmpty(cursos)}">
+            <i class="bi bi-journal-x"></i>
+            <h3>No hay cursos disponibles</h3>
+            <p>Por el momento no existen cursos aprobados.</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

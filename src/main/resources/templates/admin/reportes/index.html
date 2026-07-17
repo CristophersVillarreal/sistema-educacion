@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar :: sidebar"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Reportes Generales</h2>
+                <p>Resumen estadístico de la plataforma EduOnline.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: USUARIOS -->
+        <h3 class="reporte-titulo">Usuarios</h3>
+        <section class="reporte-grid">
+            <div class="reporte-card">
+                <i class="bi bi-people-fill"></i>
+                <div>
+                    <span>Total de usuarios</span>
+                    <strong th:text="${reporte != null ? reporte.totalUsuarios : 0}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card">
+                <i class="bi bi-person-workspace"></i>
+                <div>
+                    <span>Docentes</span>
+                    <strong th:text="${reporte != null ? reporte.totalDocentes : 0}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card">
+                <i class="bi bi-mortarboard-fill"></i>
+                <div>
+                    <span>Alumnos</span>
+                    <strong th:text="${reporte != null ? reporte.totalAlumnos : 0}">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CURSOS -->
+        <h3 class="reporte-titulo">Cursos</h3>
+        <section class="reporte-grid">
+            <div class="reporte-card">
+                <i class="bi bi-journal-bookmark-fill"></i>
+                <div>
+                    <span>Total de cursos</span>
+                    <strong th:text="${reporte != null ? reporte.totalCursos : 0}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card aprobado">
+                <i class="bi bi-check-circle-fill"></i>
+                <div>
+                    <span>Aprobados</span>
+                    <strong th:text="${reporte != null ? reporte.cursosAprobados : 0}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card pendiente">
+                <i class="bi bi-clock-fill"></i>
+                <div>
+                    <span>Pendientes</span>
+                    <strong th:text="${reporte != null ? reporte.cursosPendientes : 0}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card rechazado">
+                <i class="bi bi-x-circle-fill"></i>
+                <div>
+                    <span>Rechazados</span>
+                    <strong th:text="${reporte != null ? reporte.cursosRechazados : 0}">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: ACTIVIDAD ACADÉMICA -->
+        <h3 class="reporte-titulo">Actividad académica</h3>
+        <section class="reporte-grid">
+            <div class="reporte-card">
+                <i class="bi bi-card-checklist"></i>
+                <div>
+                    <span>Total de matrículas</span>
+                    <strong th:text="${reporte != null ? reporte.totalMatriculas : 0}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card aprobado">
+                <i class="bi bi-trophy-fill"></i>
+                <div>
+                    <span>Cursos completados</span>
+                    <strong th:text="${reporte != null ? reporte.cursosCompletados : 0}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card pendiente">
+                <i class="bi bi-hourglass-split"></i>
+                <div>
+                    <span>Cursos en progreso</span>
+                    <strong th:text="${reporte != null ? reporte.cursosEnProgreso : 0}">0</strong>
+                </div>
+            </div>
+
+            <div class="reporte-card">
+                <i class="bi bi-award-fill"></i>
+                <div>
+                    <span>Certificados emitidos</span>
+                    <strong th:text="${reporte != null ? reporte.certificadosEmitidos : 0}">0</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

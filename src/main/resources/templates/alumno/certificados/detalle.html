@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Certificado | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar-alumno :: sidebarAlumno"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Certificado del Curso</h2>
+                <p>Consulta y descarga tu certificado.</p>
+            </div>
+            <a th:href="@{/alumno/certificados}" class="btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+
+        <!-- VISTA DEL CERTIFICADO -->
+        <div class="certificado-vista">
+            <div class="certificado-marco">
+                <div class="certificado-encabezado">
+                    <h1>Edu<span>Online</span></h1>
+                    <p>Plataforma Educativa</p>
+                </div>
+
+                <div class="certificado-contenido">
+                    <i class="bi bi-award-fill"></i>
+                    <h2>Certificado de Finalización</h2>
+                    <p>Se certifica que</p>
+                    
+                    <h3 th:text="${certificado.alumno.nombres + ' ' + certificado.alumno.apellidos}">
+                        Nombre del alumno
+                    </h3>
+                    
+                    <p>ha completado satisfactoriamente el curso</p>
+                    <h4 th:text="${certificado.curso.titulo}">Nombre del curso</h4>
+
+                    <p th:if="${certificado.curso.docente != null}">
+                        Docente responsable:
+                        <strong th:text="${certificado.curso.docente.nombres + ' ' + certificado.curso.docente.apellidos}">
+                            Nombre del docente
+                        </strong>
+                    </p>
+                </div>
+
+                <div class="certificado-pie">
+                    <div>
+                        <span>Fecha de emisión</span>
+                        <strong th:text="${#temporals.format(certificado.fechaEmision, 'dd/MM/yyyy')}">
+                            01/01/2026
+                        </strong>
+                    </div>
+                    <div>
+                        <span>Código de verificación</span>
+                        <strong th:text="${certificado.codigoVerificacion}">ABC123</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCIONES -->
+            <div class="certificado-acciones">
+                <a th:href="@{/alumno/certificados/{id}/pdf(id=${certificado.idCertificado})}" class="btn-descargar">
+                    <i class="bi bi-download"></i> Descargar PDF
+                </a>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

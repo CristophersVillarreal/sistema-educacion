@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<main class="login-page">
+    <section class="login-container">
+        <!-- LADO IZQUIERDO -->
+        <div class="login-image">
+            <img src="https://media.istockphoto.com/id/1874702491/es/foto/joven-estudiante-universitaria-sonriendo-mientras-hace-la-tarea-en-la-cafeter%C3%ADa-de-una-escuela.jpg?s=612x612&w=0&k=20&c=1rA3jrVEdq_cbKq1EZRy52FR2XnSorGfz8umNkb3zvE=" alt="Estudiante utilizando la plataforma EduOnline">
+            <div class="image-overlay"></div>
+            <div class="image-content">
+                <div class="image-logo">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    <span>Edu<strong>Online</strong></span>
+                </div>
+                <h1>Explora, aprende y crece</h1>
+                <p>Accede a cursos, materiales y recursos educativos desde cualquier lugar.</p>
+                <div class="image-benefits">
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Cursos organizados por módulos
+                    </div>
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Materiales disponibles en línea
+                    </div>
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Certificados al completar cursos
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LADO DERECHO -->
+        <div class="login-form-section">
+            <div class="login-form-wrapper">
+                <div class="mobile-logo">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    <span>Edu<strong>Online</strong></span>
+                </div>
+                <div class="form-header">
+                    <span class="welcome-label">Bienvenido</span>
+                    <h2>Iniciar sesión</h2>
+                    <p>Ingresa tu código y contraseña para continuar.</p>
+                </div>
+
+                <!-- ERROR DE LOGIN -->
+                <div class="alert alert-error" th:if="${param.error}">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>Código o contraseña incorrectos.</span>
+                </div>
+
+                <!-- CIERRE DE SESIÓN -->
+                <div class="alert alert-success" th:if="${param.logout}">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Has cerrado sesión correctamente.</span>
+                </div>
+
+                <form th:action="@{/login}" method="post" class="login-form">
+                    <!-- CÓDIGO -->
+                    <div class="form-group">
+                        <label for="username">Código de usuario</label>
+                        <div class="input-container">
+                            <i class="bi bi-person-fill"></i>
+                            <input type="text" id="username" name="username" placeholder="Ejemplo: ALU0001" autocomplete="username" autofocus required>
+                        </div>
+                    </div>
+
+                    <!-- CONTRASEÑA -->
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <div class="input-container">
+                            <i class="bi bi-lock-fill"></i>
+                            <input type="password" id="password" name="password" placeholder="Ingrese su contraseña" autocomplete="current-password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-option">
+                            <input type="checkbox" name="remember-me">
+                            <span>Recordar sesión</span>
+                        </label>
+                        <span class="secure-text">
+                            <i class="bi bi-shield-lock-fill"></i>
+                            Acceso seguro
+                        </span>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        <span>Iniciar sesión</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="login-help">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <p>Utiliza el código proporcionado por el administrador de la plataforma.</p>
+                </div>
+
+                <div class="login-footer">
+                    <p>© 2026 EduOnline</p>
+                    <span>Plataforma Educativa</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

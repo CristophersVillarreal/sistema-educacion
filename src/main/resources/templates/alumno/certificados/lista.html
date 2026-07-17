@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Certificados | EduOnline</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/usuarios.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<div th:replace="layout/navbar :: navbar"></div>
+
+<div class="layout">
+    <div th:replace="layout/sidebar-alumno :: sidebarAlumno"></div>
+
+    <main class="contenido">
+        <!-- CABECERA -->
+        <div class="page-header">
+            <div>
+                <h2>Mis Certificados</h2>
+                <p>Certificados obtenidos al completar tus cursos.</p>
+            </div>
+        </div>
+
+        <!-- GRILLA DE CERTIFICADOS -->
+        <div class="certificados-grid" th:if="${not #lists.isEmpty(certificados)}">
+            <div class="certificado-card" th:each="certificado : ${certificados}">
+                <div class="certificado-icono">
+                    <i class="bi bi-award-fill"></i>
+                </div>
+
+                <h3 th:text="${certificado.curso.titulo}">Nombre del curso</h3>
+
+                <p>
+                    Código: <strong th:text="${certificado.codigoVerificacion}">ABC123</strong>
+                </p>
+
+                <p th:text="${certificado.fechaEmision != null ? 'Emitido el ' + #temporals.format(certificado.fechaEmision, 'dd/MM/yyyy') : 'Sin fecha'}">
+                    Fecha Emisión
+                </p>
+
+                <a th:href="@{/alumno/certificados/{id}(id=${certificado.idCertificado})}" class="btn-matricular">
+                    <i class="bi bi-eye-fill"></i> Ver Certificado
+                </a>
+            </div>
+        </div>
+
+        <!-- VISTA VACÍA -->
+        <div class="sin-cursos" th:if="${#lists.isEmpty(certificados)}">
+            <i class="bi bi-award"></i>
+            <h3>No tienes certificados</h3>
+            <p>Completa un curso para obtener tu primer certificado.</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

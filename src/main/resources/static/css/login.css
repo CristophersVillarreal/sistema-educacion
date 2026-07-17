@@ -1,0 +1,518 @@
+/*==========================================
+                GENERAL
+==========================================*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #edf4f8;
+    color: #1d3557;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+/*==========================================
+            CONTENEDOR PRINCIPAL
+==========================================*/
+
+.login-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 1150px;
+    min-height: 680px;
+
+    display: grid;
+    grid-template-columns: 55% 45%;
+
+    background: white;
+
+    border-radius: 22px;
+    overflow: hidden;
+
+    box-shadow: 0 18px 50px rgba(13, 59, 102, 0.16);
+}
+
+/*==========================================
+              LADO IZQUIERDO
+==========================================*/
+
+.login-image {
+    position: relative;
+    min-height: 680px;
+    overflow: hidden;
+}
+
+.login-image > img {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    inset: 0;
+
+    object-fit: cover;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(7, 45, 76, 0.94),
+            rgba(12, 74, 110, 0.72),
+            rgba(47, 167, 215, 0.32)
+        );
+}
+
+.image-content {
+    position: relative;
+    z-index: 2;
+
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 65px;
+
+    color: white;
+}
+
+.image-logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 55px;
+}
+
+.image-logo i {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #2fa7d7;
+
+    font-size: 27px;
+}
+
+.image-logo span {
+    font-size: 29px;
+    font-weight: 600;
+}
+
+.image-logo strong {
+    color: #55c1ff;
+}
+
+.image-content h1 {
+    max-width: 470px;
+
+    margin-bottom: 20px;
+
+    font-size: 44px;
+    line-height: 1.12;
+}
+
+.image-content > p {
+    max-width: 460px;
+
+    color: #d8edf7;
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.image-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    margin-top: 38px;
+}
+
+.image-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    color: #eef9fd;
+    font-size: 15px;
+}
+
+.image-benefits i {
+    color: #55c1ff;
+}
+
+/*==========================================
+              LADO DERECHO
+==========================================*/
+
+.login-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px;
+}
+
+.login-form-wrapper {
+    width: 100%;
+    max-width: 390px;
+}
+
+.mobile-logo {
+    display: none;
+}
+
+.form-header {
+    margin-bottom: 30px;
+}
+
+.welcome-label {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: #2494ea;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-header h2 {
+    margin-bottom: 10px;
+
+    color: #0d3b66;
+
+    font-size: 34px;
+}
+
+.form-header p {
+    color: #718096;
+    line-height: 1.6;
+}
+
+/*==========================================
+                MENSAJES
+==========================================*/
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 20px;
+    padding: 13px 15px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+}
+
+.alert-error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.alert-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/*==========================================
+                FORMULARIO
+==========================================*/
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.input-container {
+    position: relative;
+}
+
+.input-container > i {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+
+    transform: translateY(-50%);
+
+    color: #7c91a5;
+    font-size: 18px;
+}
+
+.input-container input {
+    width: 100%;
+    height: 51px;
+
+    padding: 0 16px 0 48px;
+
+    border: 1px solid #d4dee7;
+    border-radius: 10px;
+
+    background: #f9fbfc;
+    color: #1d3557;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: 0.25s;
+}
+
+.input-container input::placeholder {
+    color: #9aa8b5;
+}
+
+.input-container input:focus {
+    border-color: #2494ea;
+    background: white;
+
+    box-shadow: 0 0 0 4px rgba(36, 148, 234, 0.12);
+}
+
+.input-container:focus-within > i {
+    color: #2494ea;
+}
+
+/*==========================================
+             OPCIONES DEL FORM
+==========================================*/
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #64748b;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 16px;
+    height: 16px;
+
+    accent-color: #2494ea;
+}
+
+.secure-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #64748b;
+    font-size: 13px;
+}
+
+.secure-text i {
+    color: #16a34a;
+}
+
+/*==========================================
+              BOTÓN LOGIN
+==========================================*/
+
+.login-button {
+    width: 100%;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #0d3b66,
+        #1679b5
+    );
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 9px 20px rgba(13, 59, 102, 0.22);
+
+    transition: 0.25s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+        135deg,
+        #0a3157,
+        #2494ea
+    );
+}
+
+.login-button i {
+    font-size: 18px;
+}
+
+/*==========================================
+             AYUDA Y FOOTER
+==========================================*/
+
+.login-help {
+    display: flex;
+    gap: 10px;
+
+    margin-top: 28px;
+    padding: 14px;
+
+    border-radius: 9px;
+
+    background: #eef7fc;
+    color: #557086;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.login-help i {
+    color: #2494ea;
+    margin-top: 2px;
+}
+
+.login-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: 30px;
+    padding-top: 20px;
+
+    border-top: 1px solid #e2e8f0;
+
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/*==========================================
+              RESPONSIVE
+==========================================*/
+
+@media (max-width: 900px) {
+
+    .login-container {
+        max-width: 520px;
+        min-height: auto;
+
+        grid-template-columns: 1fr;
+    }
+
+    .login-image {
+        display: none;
+    }
+
+    .login-form-section {
+        padding: 45px 35px;
+    }
+
+    .mobile-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        margin-bottom: 35px;
+
+        color: #0d3b66;
+
+        font-size: 27px;
+    }
+
+    .mobile-logo i {
+        color: #2494ea;
+    }
+
+    .mobile-logo strong {
+        color: #2494ea;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .login-page {
+        padding: 0;
+        background: white;
+    }
+
+    .login-container {
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .login-form-section {
+        padding: 35px 24px;
+    }
+
+    .form-header h2 {
+        font-size: 29px;
+    }
+
+    .form-options,
+    .login-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
